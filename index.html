@@ -1,0 +1,180 @@
+# animeverse-ai
+My free AI-powered anime image and video studio.
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animeverse AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090711;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px;
+  border-bottom: 1px solid #292039;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { color: #b58aff; font-size: 23px; font-weight: bold; }
+nav a {
+  color: #ddd;
+  margin-left: 12px;
+  text-decoration: none;
+  font-size: 13px;
+}
+.hero {
+  text-align: center;
+  padding: 75px 18px 45px;
+}
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  margin: 10px 0;
+}
+h1 span { color: #b58aff; }
+.hero p { color: #aaa; line-height: 1.6; }
+.studio {
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 25px;
+  background: #171224;
+  border: 1px solid #49336d;
+  border-radius: 18px;
+}
+label { display: block; margin: 15px 0 8px; }
+textarea, select {
+  width: 100%;
+  padding: 14px;
+  background: #0e0b17;
+  color: white;
+  border: 1px solid #49336d;
+  border-radius: 10px;
+  font-size: 15px;
+}
+textarea { min-height: 110px; resize: vertical; }
+button {
+  background: #9855ed;
+  color: white;
+  border: none;
+  padding: 14px 20px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.generate { width: 100%; margin-top: 20px; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+  max-width: 850px;
+  padding: 20px;
+  margin: auto;
+}
+.feature {
+  background: #171224;
+  border: 1px solid #332547;
+  padding: 22px;
+  border-radius: 15px;
+}
+.feature p { color: #aaa; line-height: 1.5; }
+#message { color: #c9a9ff; margin-top: 15px; }
+footer {
+  text-align: center;
+  color: #777;
+  padding: 35px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ ANIMEVERSE AI</div>
+  <nav>
+    <a href="#studio">Studio</a>
+    <a href="#features">Features</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p>YOUR IMAGINATION. YOUR ANIME UNIVERSE.</p>
+  <h1>Create Your <span>Anime World.</span></h1>
+  <p>Imagine characters, stories and entire anime adventures.</p>
+</section>
+
+<section class="studio" id="studio">
+  <h2>✦ Anime Creation Studio</h2>
+
+  <label for="prompt">Describe your anime idea</label>
+  <textarea id="prompt" placeholder="A mysterious anime hero with glowing purple eyes..."></textarea>
+
+  <label for="style">Choose your anime style</label>
+  <select id="style">
+    <option>Modern Anime</option>
+    <option>Classic Anime</option>
+    <option>Manga</option>
+    <option>3D Cel-Shaded</option>
+    <option>Fantasy Anime</option>
+  </select>
+
+  <label for="type">What do you want to create?</label>
+  <select id="type">
+    <option>Anime Image</option>
+    <option>Anime Video</option>
+    <option>Anime Episode</option>
+  </select>
+
+  <button class="generate" onclick="createProject()">
+    ✦ Create My Anime
+  </button>
+
+  <p id="message"></p>
+</section>
+
+<section class="features" id="features">
+  <div class="feature">
+    <h3>🎨 Image Studio</h3>
+    <p>Create original anime character concepts.</p>
+  </div>
+  <div class="feature">
+    <h3>🎬 Video Studio</h3>
+    <p>Our future home for AI-powered anime animation.</p>
+  </div>
+  <div class="feature">
+    <h3>👤 Character Studio</h3>
+    <p>Develop characters for your anime universe.</p>
+  </div>
+  <div class="feature">
+    <h3>📺 Episode Maker</h3>
+    <p>Plan longer anime stories and episodes.</p>
+  </div>
+</section>
+
+<footer>
+  ANIMEVERSE AI © 2026 — Your universe starts here.
+</footer>
+
+<script>
+function createProject() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const type = document.getElementById("type").value;
+  const message = document.getElementById("message");
+
+  if (!prompt) {
+    message.textContent = "Please describe your anime idea first!";
+    return;
+  }
+
+  message.textContent =
+    type + " project idea saved in this demo! AI generation will be connected next.";
+}
+</script>
+
+</body>
+</html>
+
